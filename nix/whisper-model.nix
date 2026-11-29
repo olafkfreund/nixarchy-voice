@@ -15,7 +15,8 @@
 { lib, fetchurl, runCommand }:
 
 let
-  base = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main";
+  # Pinned: resolve/main moves, which breaks the fixed hashes below.
+  base = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1";
 
   mkModel = { name, sha256, description }:
     runCommand "whisper-model-${name}"
