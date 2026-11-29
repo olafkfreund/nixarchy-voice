@@ -10,7 +10,8 @@
 { lib, fetchurl, runCommand }:
 
 let
-  base = "https://huggingface.co/rhasspy/piper-voices/resolve/main";
+  # Pinned: resolve/main moves, and upstream retrains voices in place.
+  base = "https://huggingface.co/rhasspy/piper-voices/resolve/b4e358ffcb232591bf73a540e70f7de528e4174a";
 
   # Every voice carries its own licence and its own model card, because they
   # are not the same licence: the weights are published MIT, the corpora they
