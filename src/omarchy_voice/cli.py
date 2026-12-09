@@ -964,6 +964,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="text for `listen say`")
     p.set_defaults(func=cmd_listen)
 
+    # Omarchy's own omarchy-voice takes these bare, and its Super+D runs `toggle`.
+    for verb in ("toggle", "start"):
+        sub.add_parser(verb, help=f"same as `listen {verb}`").set_defaults(
+            func=cmd_listen, action=verb, words=[])
+
     p = sub.add_parser("status", help="what the daemon is doing (for the bar)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_status)
